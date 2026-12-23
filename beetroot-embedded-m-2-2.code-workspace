@@ -1,0 +1,27 @@
+{
+  "folders": [
+    { "path": ".", "name": "shared" },
+    { "path": "module_2_2_esp_ard_soft_pwn_motor" }
+  ],
+  "settings": {
+    "platformio-ide.activateProjectOnTextEditorChange": true,
+    "files.exclude": { "module_*": true },
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.path": "/opt/homebrew/opt/llvm/bin/clangd",
+    "clangd.arguments": ["--clang-tidy", "--header-insertion=never"]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        // Regenerates compile_commands.json for clangd (after a new #include or lib_deps change)
+        "label": "tidy",
+        "type": "shell",
+        "command": "${userHome}/.platformio/penv/bin/pio run -t tidy",
+        "options": { "cwd": "${fileWorkspaceFolder}" },
+        "problemMatcher": [],
+        "presentation": { "reveal": "silent" }
+      }
+    ]
+  }
+}

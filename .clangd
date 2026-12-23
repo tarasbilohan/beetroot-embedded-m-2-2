@@ -1,0 +1,6 @@
+# clangd (VS Code) settings for all projects; compile flags come from compile_commands.json,
+# which `pio run -t tidy` writes in each project
+Diagnostics:
+  ClangTidy:
+    # clangd skips checks it considers slow (e.g. misc-const-correctness) unless told otherwise
+    FastCheckFilter: None

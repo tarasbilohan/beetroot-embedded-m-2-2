@@ -1,0 +1,49 @@
+# Strict set: catch likely bugs and unsafe C++ early, with Arduino-style naming
+# (camelCase, UPPER_CASE constants and macros, CamelCase types).
+# Disabled checks fight the Arduino model (globals, #define pins, setup/loop) or are pure noise.
+# A project on another platform (e.g. ESP-IDF) gets its own .clang-tidy in its folder.
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  cppcoreguidelines-*,
+  google-explicit-constructor,
+  google-readability-casting,
+  hicpp-signed-bitwise,
+  misc-*,
+  modernize-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-avoid-non-const-global-variables,
+  -cppcoreguidelines-macro-to-enum,
+  -cppcoreguidelines-macro-usage,
+  -cppcoreguidelines-pro-type-vararg,
+  -misc-header-include-cycle,
+  -misc-include-cleaner,
+  -misc-use-anonymous-namespace,
+  -misc-use-internal-linkage,
+  -modernize-macro-to-enum,
+  -modernize-use-trailing-return-type,
+  -portability-avoid-pragma-once,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -readability-make-member-function-const
+WarningsAsErrors: ''
+# Own headers only: framework headers under ~/.platformio also live in */include/, so anchor
+# to the module_* project folders (skips .pio libdeps too)
+HeaderFilterRegex: '.*/module_[^/]*/(include|lib)/.*'
+CheckOptions:
+  - { key: readability-identifier-naming.FunctionCase,          value: camelBack }
+  - { key: readability-identifier-naming.VariableCase,          value: camelBack }
+  - { key: readability-identifier-naming.ParameterCase,         value: camelBack }
+  - { key: readability-identifier-naming.GlobalConstantCase,    value: UPPER_CASE }
+  - { key: readability-identifier-naming.ConstexprVariableCase, value: UPPER_CASE }
+  - { key: readability-identifier-naming.MacroDefinitionCase,   value: UPPER_CASE }
+  - { key: readability-identifier-naming.EnumConstantCase,      value: UPPER_CASE }
+  - { key: readability-identifier-naming.TypeCase,              value: CamelCase }
+  # Arduino code mixes int/bool freely (digitalRead returns int); keep the check, allow that
+  - { key: readability-implicit-bool-conversion.AllowIntegerConditions, value: true }

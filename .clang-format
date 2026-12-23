@@ -1,0 +1,7 @@
+# Matches the existing code: Allman braces, 2-space indent.
+BasedOnStyle: LLVM
+IndentWidth: 2
+BreakBeforeBraces: Allman
+ColumnLimit: 100
+AllowShortFunctionsOnASingleLine: None
+SortIncludes: Never
